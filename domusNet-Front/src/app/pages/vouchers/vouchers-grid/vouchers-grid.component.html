@@ -1,0 +1,198 @@
+<app-page-breadcrumb />
+
+<div
+  class="overflow-hidden rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-white/[0.03]"
+>
+  <!-- Cabecera -->
+  <div
+    class="border-b border-gray-200 px-5 py-5 dark:border-white/10 lg:flex lg:items-center lg:justify-between lg:px-6 lg:py-6"
+  >
+    <div class="max-w-2xl">
+      <h2 class="text-xl font-semibold text-gray-800 dark:text-white/90">
+        Listado de comprobantes
+      </h2>
+      <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+        Consulta, crea y administra los comprobantes de pago del sistema.
+      </p>
+    </div>
+    <div class="mt-4 flex shrink-0 lg:mt-0">
+      <app-button size="sm" (btnClick)="onCreate()">
+        <span class="inline-flex items-center gap-2">
+          <svg
+            class="size-4"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="2"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          Nuevo comprobante
+        </span>
+      </app-button>
+    </div>
+  </div>
+
+  <div class="p-5 lg:p-6">
+    @if (errorMessage) {
+      <div
+        class="mb-4 rounded-xl border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-800 dark:border-error-500/30 dark:bg-error-500/10 dark:text-error-200"
+        role="alert"
+      >
+        {{ errorMessage }}
+      </div>
+    }
+
+    @if (loading) {
+      <div class="space-y-3" aria-busy="true" aria-label="Cargando comprobantes">
+        @for (s of [1, 2, 3, 4, 5]; track s) {
+          <div
+            class="h-12 animate-pulse rounded-lg bg-gray-100 dark:bg-white/[0.06]"
+          ></div>
+        }
+      </div>
+    } @else if (vouchers.length === 0) {
+      <div
+        class="flex flex-col items-center justify-center rounded-xl border border-dashed border-gray-200 px-6 py-16 text-center dark:border-white/10"
+      >
+        <div
+          class="mb-4 flex size-16 items-center justify-center rounded-full bg-gray-100 dark:bg-white/[0.06]"
+        >
+          <svg
+            class="size-8 text-gray-400 dark:text-gray-500"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m6.75 18H3.75a1.5 1.5 0 0 1-1.5-1.5V4.5a1.5 1.5 0 0 1 1.5-1.5h5.25a1.5 1.5 0 0 1 1.5 1.5v10.5a1.5 1.5 0 0 0 1.5 1.5h10.5a1.5 1.5 0 0 0 1.5-1.5V7.875a1.125 1.125 0 0 0-1.125-1.125H15a2.25 2.25 0 0 1-2.25-2.25V3.375a1.125 1.125 0 0 0-1.125-1.125H8.25Z"
+            />
+          </svg>
+        </div>
+        <h3 class="text-base font-semibold text-gray-800 dark:text-white/90">
+          No hay comprobantes todavía
+        </h3>
+        <p class="mt-2 max-w-sm text-sm text-gray-500 dark:text-gray-400">
+          Crea el primero para empezar a gestionar los pagos y comprobantes.
+        </p>
+        <app-button class="mt-6" size="sm" (btnClick)="onCreate()">
+          Crear primer comprobante
+        </app-button>
+      </div>
+    } @else {
+      <div class="overflow-hidden rounded-xl border border-gray-200 dark:border-white/10">
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-gray-200 text-sm dark:divide-white/10">
+            <thead
+              class="bg-gray-50 text-left text-xs font-medium uppercase tracking-wide text-gray-500 dark:bg-white/[0.04] dark:text-gray-400"
+            >
+              <tr>
+                <th scope="col" class="px-4 py-3.5 lg:px-5">Referencia</th>
+                <th scope="col" class="px-4 py-3.5 lg:px-5">Concepto</th>
+                <th scope="col" class="px-4 py-3.5 lg:px-5">Monto</th>
+                <th scope="col" class="px-4 py-3.5 lg:px-5">Vivienda</th>
+                <th scope="col" class="px-4 py-3.5 lg:px-5">Tipo</th>
+                <th scope="col" class="px-4 py-3.5 lg:px-5">Estado</th>
+                <th scope="col" class="px-4 py-3.5 lg:px-5">Período</th>
+                <th scope="col" class="px-4 py-3.5 text-right lg:px-5">Acciones</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200 dark:divide-white/10">
+              @for (voucher of vouchers; track voucher.id) {
+                <tr
+                  class="bg-white transition hover:bg-gray-50/80 dark:bg-transparent dark:hover:bg-white/[0.04]"
+                >
+                  <td class="whitespace-nowrap px-4 py-4 font-medium text-gray-800 lg:px-5 dark:text-white/90">
+                    {{ voucher.numReference }}
+                  </td>
+                  <td class="whitespace-nowrap px-4 py-4 text-gray-700 lg:px-5 dark:text-gray-300">
+                    {{ voucher.concept }}
+                  </td>
+                  <td class="whitespace-nowrap px-4 py-4 tabular-nums text-gray-700 lg:px-5 dark:text-gray-300">
+                    {{ voucher.amount | currency: 'EUR' : 'symbol' : '1.2-2' : 'es' }}
+                  </td>
+                  <td class="whitespace-nowrap px-4 py-4 text-gray-600 lg:px-5 dark:text-gray-300">
+                    {{ voucher.home?.number || 'N/A' }}
+                  </td>
+                  <td class="whitespace-nowrap px-4 py-4 text-gray-600 lg:px-5 dark:text-gray-300">
+                    {{ getTypeLabel(voucher.typeVoucher) }}
+                  </td>
+                  <td class="whitespace-nowrap px-4 py-4 lg:px-5">
+                    <span
+                      class="inline-flex rounded-full px-2.5 py-1 text-xs font-medium"
+                      [ngClass]="{
+                        'bg-yellow-100 text-yellow-800 dark:bg-yellow-500/15 dark:text-yellow-300': voucher.state === 'PENDING',
+                        'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300': voucher.state === 'APPROVED',
+                        'bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-300': voucher.state === 'REJECTED'
+                      }"
+                    >
+                      {{ getStateLabel(voucher.state) }}
+                    </span>
+                  </td>
+                  <td class="whitespace-nowrap px-4 py-4 text-gray-600 lg:px-5 dark:text-gray-300">
+                    {{ voucher.periodInit | date: 'dd/MM/yy' }} - {{ voucher.periodEnd | date: 'dd/MM/yy' }}
+                  </td>
+                  <td class="whitespace-nowrap px-4 py-4 text-right lg:px-5">
+                    <div class="flex justify-end gap-2">
+                      <app-button size="sm" variant="outline" (btnClick)="onEdit(voucher)">
+                        Editar
+                      </app-button>
+                      @if (voucher.state === 'APPROVED') {
+                        <app-button size="sm" variant="outline" (btnClick)="onRevert(voucher)">
+                          Revertir
+                        </app-button>
+                      }
+                      <app-button size="sm" variant="outline" (btnClick)="onDelete(voucher)">
+                        Eliminar
+                      </app-button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <div
+          class="flex flex-col gap-3 border-t border-gray-200 px-4 py-4 text-sm text-gray-600 dark:border-white/10 dark:text-gray-300 sm:flex-row sm:items-center sm:justify-between sm:px-5"
+        >
+          <p>
+            Mostrando
+            <span class="font-semibold text-gray-800 dark:text-white/90">{{ vouchers.length }}</span>
+            de
+            <span class="font-semibold text-gray-800 dark:text-white/90">{{ totalElements }}</span>
+            registros
+          </p>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              class="rounded-lg border border-gray-300 px-3 py-2 text-xs font-medium uppercase tracking-wide text-gray-600 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:text-gray-300 dark:hover:bg-white/5"
+              (click)="goToPrevious()"
+              [disabled]="isFirstPage"
+            >
+              Anterior
+            </button>
+            <span class="min-w-[8rem] text-center text-xs font-medium text-gray-500 dark:text-gray-400">
+              Página {{ pageNumber + 1 }} de {{ totalPages || 1 }}
+            </span>
+            <button
+              type="button"
+              class="rounded-lg border border-gray-300 px-3 py-2 text-xs font-medium uppercase tracking-wide text-gray-600 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:text-gray-300 dark:hover:bg-white/5"
+              (click)="goToNext()"
+              [disabled]="isLastPage || totalPages === 0"
+            >
+              Siguiente
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

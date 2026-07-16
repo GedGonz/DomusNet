@@ -1,0 +1,615 @@
+{
+  "appname": "admin app pay",
+  "system": {
+    "title": "Administrative System",
+    "appLogo": "Application logo"
+  },
+  "nav": {
+    "residences": "Residences",
+    "typeHomes": "Home types",
+    "homes": "Homes",
+    "persons": "Persons",
+    "parameters": "Parameters",
+    "vouchers": "Vouchers",
+    "accountsReceivable": "Accounts receivable",
+    "placeholder": "Module",
+    "placeholderHint": "Work in progress. You will be able to manage this section here soon."
+  },
+  "typeHomes": {
+    "title": "Home types",
+    "subtitle": "Manage the available home types in the system",
+    "newButton": "New home type",
+    "editButton": "Edit",
+    "deleteButton": "Delete",
+    "emptyTitle": "No home types yet",
+    "emptySubtitle": "Create the first one to start categorizing homes",
+    "createFirstButton": "Create first home type"
+  },
+  "residences": {
+    "title": "Residences",
+    "subtitle": "Manage residences and communities in the system",
+    "newButton": "New residence",
+    "editButton": "Edit",
+    "deleteButton": "Delete",
+    "emptyTitle": "No residences yet",
+    "emptySubtitle": "Create the first one to start managing residential communities",
+    "createFirstButton": "Create first residence"
+  },
+  "persons": {
+    "title": "Persons",
+    "subtitle": "Manage persons and contacts in the system",
+    "newButton": "New person",
+    "editButton": "Edit",
+    "deleteButton": "Delete",
+    "emptyTitle": "No persons yet",
+    "emptySubtitle": "Create the first one to start managing residents and contacts",
+    "createFirstButton": "Create first person"
+  },
+  "homes": {
+    "title": "Homes",
+    "subtitle": "Manage homes and housing units",
+    "newButton": "New home",
+    "editButton": "Edit",
+    "deleteButton": "Delete",
+    "emptyTitle": "No homes yet",
+    "emptySubtitle": "Create the first one to start managing housing units",
+    "createFirstButton": "Create first home"
+  },
+  "header": {
+    "imgProfile": "Profile image",
+    "ifamLogo": "Logo IFAM"
+  },
+  "item": {
+    "home": "Home",
+    "security": "Security",
+    "users": "Users",
+    "roles": "Roles",
+    "logbook": "Logbook",
+    "passwordMaintenance": "Password maintenance",
+    "externalUsers": "External users",
+    "componentManagement": "Component management",
+    "startMenu": "Start menu",
+    "paymentTraceability": "Payment traceability",
+    "carousel": "Home screen carousel",
+    "homeScreenCarousel": "Home Screen Carousel",
+    "privacyPolicies": "Privacy Policies, Terms and Conditions",
+    "maintenance": "Maintenance",
+    "banks": "Banks",
+    "municipalities": "Municipalities",
+    "queryTypes": "Query types",
+    "notifications": "Notifications",
+    "car": "Cars"
+  },
+  "footer": {
+    "copyright": "Developed by World Wide People Apps Inc S.A | Copyright © 2025"
+  },
+  "page": {
+    "login": {
+      "title": "Administrative System",
+      "subtitle": "Login"
+    },
+    "home": {
+      "title": "Welcome to the Muni App Management System",
+      "description": "An initiative by the Government of Costa Rica to make it easier to pay for municipal services.",
+      "closeSesionAsk": "Log out",
+      "logout": "Are you sure you want to logout?",
+      "closeSesion": "Session ended successfully"
+    },
+    "users": {
+      "cols": {
+        "id": "Id",
+        "actions": "Actions",
+        "name": "Collaborator name",
+        "rol": "Rol",
+        "user": "User",
+        "status": "Status",
+        "block": "Blocked",
+        "unblock": "Unblocked"
+      }
+    },
+    "roles": {
+      "cols": {
+        "name": "Rol name",
+        "actions": "Actions",
+        "tag": "Tag",
+        "description": "Description",
+        "status": "Status",
+        "block": "Blocked",
+        "unblock": "Unblocked"
+      }
+    },
+    "newRol": {
+      "permissions": {
+        "security": "Security",
+        "users": "Users",
+        "new": "New",
+        "edit": "Modify",
+        "delete": "Delete",
+        "see": "See",
+        "block": "Block / Unblock",
+        "roles": "Roles",
+        "logbook": "Logbook",
+        "passwordMaintenance": "Password maintenance",
+        "externalUsers": "External Users",
+        "password": "Password",
+        "componentManagement": "Component management",
+        "startMenu": "Start menu",
+        "paymentTraceability": "Payment traceability",
+        "carousel": "Home screen carousel",
+        "privacyPolicies": "Privacy policies",
+        "maintenance": "Maintenance",
+        "bank": "Bank",
+        "municipalities": "Municipalities",
+        "queryTypes": "Query types",
+        "notifications": "Notifications"
+      }
+    },
+    "startMenu": {
+      "cols": {
+        "parentId": "parentId",
+        "actions": "Actions",
+        "order": "Order",
+        "label": "label",
+        "description": "Description",
+        "isActive": "Status",
+        "active": "Active",
+        "inactive": "Inactive"
+      }
+    },
+    "logbook": {
+      "cols": {
+        "date": "Date",
+        "action": "Action",
+        "actions": "Actions",
+        "tablePk": "TablePK",
+        "tableName": "Table",
+        "record": "Record",
+        "page": "Page",
+        "login": "Login"
+      },
+      "error": {
+        "invalidDateRange": "The start date cannot be greater than the end date"
+      }
+    },
+    "externalUsers": {
+      "cols": {
+        "id": "Id",
+        "actions": "Actions",
+        "name": "Name or company name",
+        "email": "Email",
+        "username": "User name",
+        "status": "Status",
+        "block": "Blocked",
+        "unblock": "Unblocked"
+      }
+    },
+    "newExternalUsers": {
+      "contactInformation": "Contact information"
+    },
+    "paymentTraceability": {
+      "cols": {
+        "dateTime": "Date and Time",
+        "actions": "Actions",
+        "municipality": "Municipality",
+        "paymentReceipt": "Payment receipt",
+        "paymentMethod": "Payment method",
+        "serviceType": "Service type",
+        "paymentStatus": "Payment status",
+        "status": {
+          "rejectedBank": "Rejected by the Bank",
+          "queried": "Queried",
+          "receivedNotApplied": "Received but Not Applied",
+          "receivedApplied": "Received and Applied"
+        }
+      },
+      "excel": "Downlad"
+    },
+    "bank": {
+      "cols": {
+        "municipality": "Municipality",
+        "actions": "Actions",
+        "bankName": "Bank Name",
+        "status": "Status",
+        "block": "Blocked",
+        "unblock": "Unblocked"
+      }
+    },
+    "newBank": {
+      "parking": "Parking account",
+      "municipal": "Municipal account",
+      "fine": "Fine account"
+    },
+    "municipality": {
+      "cols": {
+        "municipality": "Municipality",
+        "actions": "Actions",
+        "province": "Province",
+        "canton": "Canton",
+        "status": "Status",
+        "block": "Blocked",
+        "unblock": "Unblocked"
+      }
+    },
+    "queryType": {
+      "cols": {
+        "municipality": "Municipality",
+        "actions": "Actions",
+        "consultType": "Query Type",
+        "status": "Status",
+        "block": "Blocked",
+        "unblock": "Unblocked"
+      }
+    },
+    "carousel": {
+      "cols": {
+        "title": "Title",
+        "actions": "Actions",
+        "text": "Text",
+        "status": "Status",
+        "block": "Blocked",
+        "unblock": "Unblocked"
+      }
+    },
+    "notification": {
+      "cols": {
+        "createdAt": "Created At",
+        "title": "Title",
+        "actions": "Actions",
+        "published": "Published",
+        "unpublished": "Unpublished",
+        "status": "Status",
+        "block": "Blocked",
+        "unblock": "Unblocked"
+      }
+    },
+    "car": {
+      "cols": {
+        "brand": "Brand",
+        "model": "Model",
+        "class": "Class",
+        "status": "Status",
+        "block": "Blocked",
+        "unblock": "Unblocked",
+        "actions": "Actions"
+      }
+    }
+  },
+  "actions": {
+    "edit": "Modify",
+    "delete": "Delete",
+    "see": "See",
+    "block": "Block",
+    "unblock": "Unblock",
+    "newPassword": "New password"
+  },
+  "form": {
+    "onSubmit": {
+      "save": "Save",
+      "update": "Update",
+      "init": "Start",
+      "cancel": "Cancel",
+      "apply": "Apply",
+      "confirm": "Confirm",
+      "ok": "Ok",
+      "recoverPassword": "Recover password"
+    },
+    "error": {
+      "required": "This field is required"
+    },
+    "loading": "Loading...",
+    "select": {
+      "natural": "Natual",
+      "legal": "Legal",
+      "dimex": "Dimex"
+    },
+    "label": {
+      "user": "User",
+      "password": "Password",
+      "rememberMe": "Remember me",
+      "id": "Identification number",
+      "idType": "Select ID type",
+      "name": "Name",
+      "nameOrCompanyName": "Name or company name",
+      "collaboratorName": "Collaborator name",
+      "legalRepresentativeName": "Name of the representative",
+      "rolName": "Rol name",
+      "email": "Email",
+      "status": "Status",
+      "label": "Tag",
+      "description": "Descripción",
+      "parentId": "parentId",
+      "order": "Order",
+      "serviceType": "Service type",
+      "paymentStatus": "Payment status",
+      "type": "Type",
+      "url": "URL",
+      "image": "Image",
+      "rol": "Rol",
+      "phone": "SINPE mobile phone",
+      "confirmPhone": "Confirm SINPE mobile phone number",
+      "associatedBankId": "Bank associated with SINPE Mobile",
+      "username": "User name",
+      "registerDate": "Date of admission",
+      "address": "Physical address",
+      "dateTime": "Date / Time",
+      "paymentReceipt": "Payment receipt",
+      "invoiceNumber": "Invoice number",
+      "municipality": "Municipality",
+      "identificationNumber": "Identification number",
+      "fullName": "Full name",
+      "period": "Period",
+      "amount": "Amount",
+      "totalPaid": "Total paid",
+      "spaceNumber": "Space Number",
+      "licensePlate": "License Plate",
+      "paidTime": "Paid Time",
+      "bankName": "Bank Name",
+      "accountNumber": "Account Number",
+      "phoneNumber": "Phone Number",
+      "contactPhone": "Contact phone",
+      "province": "Province",
+      "canton": "Canton",
+      "responsibleName": "Responsible person's name",
+      "consultType": "Query Type",
+      "agreement": "Agreement",
+      "title": "Title",
+      "text": "Text",
+      "temporaryPasswordExpirationDays": "Temporary password expiration days",
+      "permanentPasswordExpirationDays": "Permanent password expiration days",
+      "permanentPasswordWarningDays": "Permanent password expiration warning days",
+      "maxCharacters": "Maximum characters",
+      "minCharacters": "Minimum characters",
+      "maxAttempts": "Maximum attempts",
+      "passwordHistoryCount": "Number of non-repeated passwords",
+      "uppercase": "Uppercase letters",
+      "lowercase": "Lowercase letters",
+      "specialCharacters": "Special characters",
+      "privacyPolicies": "Privacy Policies, Terms and Conditions",
+      "createdAt": "Created at",
+      "publishedDate": "Published date",
+      "publishedTime": "Published time",
+      "menuId": "Menu relationship",
+      "savingtime": "Allow saving time",
+      "fieldsNumber": "Fields with space number",
+      "parkingNumbers": "Space number",
+      "requerid": "Required field",
+      "whitespace": "Cannot include blank spaces",
+      "nospecialChars": "Cannot include special characters",
+      "onlyNumbers": "Only numbers",
+      "onlyLetters": "Only letters",
+      "alphaNumeric": "Only alphaNumeric",
+      "emailFormat": "Email format invalid",
+      "brand": "Brand",
+      "model": "Model",
+      "class": "Class",
+      "temporaryPassword": "Temporary password",
+      "newPassword": "New password",
+      "confirmNewPassword": "Confirm new password",
+      "paymentAccount": "Account number for municipal payments",
+      "phoneNumberPayment": "Phone number for municipal payments",
+      "parkingMeterAccount": "Account number for parking meter payments",
+      "fineAccount": "Account number for fine payments",
+      "phoneNumberParkingMeter": "Phone number for parking meter payments"
+    },
+    "other": {
+      "block": "Block",
+      "unblock": "unblock",
+      "attachImage": "Attach image",
+      "allowedCharacters": "Allowed characters",
+      "accept": "Accept"
+    },
+    "placeholder": {
+      "user": "Enter representative name",
+      "password": "••••••••",
+      "id": "Enter identification number",
+      "idType": "Select ID type",
+      "name": "Enter name",
+      "nameOrCompanyName": "Enter name or company name",
+      "collaboratorName": "Enter collaborator name",
+      "identificationNumber": "Identification number",
+      "legalRepresentativeName": "Enter representative's name",
+      "rolName": "Enter rol name",
+      "email": "Enter email",
+      "tag": "Enter tag",
+      "description": "Enter description",
+      "parentId": "Select parentId",
+      "order": "Enter order",
+      "serviceType": "Select service type",
+      "paymentStatus": "Select payment status",
+      "type": "Select type",
+      "url": "Enter URL",
+      "image": "Enter alternative text",
+      "phone": "Enter phone number",
+      "associatedBankId": "Select bank",
+      "username": "Enter user name",
+      "registerDate": "Select date",
+      "address": "Enter physical address",
+      "municipality": "Select municipality",
+      "municipalityEnter": "Enter municipality",
+      "bankName": "Enter bank name",
+      "accountNumber": "Enter account number",
+      "phoneNumber": "Enter phone number",
+      "contactPhone": "Enter contact phone",
+      "province": "Enter province",
+      "canton": "Enter canton",
+      "responsibleName": "Enter responsible person's name",
+      "consultType": "Enter query type",
+      "agreement": "Enter agreement",
+      "title": "Enter title",
+      "text": "Enter text",
+      "temporaryPasswordExpirationDays": "Enter temporary password expiration days",
+      "permanentPasswordExpirationDays": "Enter permanent password expiration days",
+      "permanentPasswordWarningDays": "Enter permanent password expiration warning days",
+      "maxCharacters": "Enter maximum number of characters",
+      "minCharacters": "Enter minimum number of characters",
+      "maxAttempts": "Enter number of attempts",
+      "passwordHistoryCount": "Enter number of non-repeated passwords",
+      "specialCharacters": "Enter allowed special characters",
+      "privacyPolicies": "Enter privacy policy, terms and conditions information",
+      "createdAt": "Select creation date",
+      "publishedDate": "Select published date",
+      "publishedTime": "Select published time",
+      "menuId": "Select menu relationship",
+      "imageAlt": "Enter alternative text",
+      "parkingNumbers": "Enter space number",
+      "brand": "Enter brand",
+      "model": "Enter model",
+      "class": "Enter class",
+      "paymentAccount": "Enter account number for municipal payments",
+      "phoneNumberPayment": "Enter phone number for municipal payments",
+      "parkingMeterAccount": "Enter account number for parking meter payments",
+      "fineAccount": "Enter account number for fine payments",
+      "phoneNumberParkingMeter": "Enter phone number for parking meter payments"
+    }
+  },
+  "link": {
+    "forgotPassword": "Forgot your password?",
+    "digitalSignature": "Login with digital signature",
+    "new": "New"
+  },
+  "table": {
+    "registers": "Registers",
+    "search": "Search",
+    "noData": "No results",
+    "filters": {
+      "title": "Filters",
+      "dateFrom": "Date from",
+      "dateTo": "Date to",
+      "action": "Action",
+      "tableName": "Table",
+      "page": "Page",
+      "login": "Login",
+      "municipality": "Municipality",
+      "paymentReceipt": "Payment receipt",
+      "paymentMethod": "Payment method",
+      "serviceType": "Service type",
+      "paymentStatus": "Payment status"
+    }
+  },
+  "breadcrum": {
+    "home": "Home",
+    "security": "Security",
+    "users": "Users",
+    "newUser": "New user",
+    "editUser": "Modify user",
+    "roles": "Roles",
+    "newRol": "New role",
+    "editRol": "Modify role",
+    "startMenu": "Start menu",
+    "newStartMenu": "New start menu",
+    "editStartMenu": "Modify start menu",
+    "seeStartMenu": "see start menu",
+    "componentManagement": "Component management",
+    "logbook": "Logbook",
+    "externalUsers": "External users",
+    "newExternalUsers": "New external users",
+    "editExternalUsers": "Modify external users",
+    "paymentTraceability": "Payment traceability",
+    "detailPay": "Detaill pay",
+    "maintenance": "Maintenance",
+    "bank": "Banks",
+    "newBank": "New bank",
+    "editBank": "Modify bank",
+    "seeBank": "{{name}} details",
+    "municipality": "Municipalities",
+    "newMunicipality": "New municipality",
+    "editMunicipality": "Modify municipality",
+    "seeMunicipality": "Municipality details",
+    "queryType": "Query Types",
+    "newQueryType": "New query type",
+    "editQueryType": "Edit query type",
+    "seeQueryType": "View query type details",
+    "carousel": "Homepage carousel",
+    "newCarousel": "New carousel",
+    "editCarousel": "Edit carousel",
+    "seeCarousel": "Carousel details",
+    "password": "Passwords maintenance",
+    "privacyPolicies": "Privacy policy, Terms and Conditions",
+    "notification": "Notifications",
+    "newNotification": "New Notification",
+    "editNotification": "Edit Notification",
+    "seeNotification": "Notification Details",
+    "car": "Cars",
+    "newCar": "New Car",
+    "editCar": "Edit Car",
+    "seeCar": "Car Details"
+  },
+  "modal": {
+    "verifyUser": {
+      "title": "Administrative System",
+      "header": "User Verification",
+      "sentMessage": "A code has been sent to your email",
+      "instruction": "To complete the verification process, enter the 4-digit code.",
+      "noCode": "Didn't receive the code?",
+      "resend": "Resend code",
+      "minlength": "The code must be four digits.",
+      "expiresIn": "The code will expire in",
+      "codeIncorrect": "The code entered is incorrect.",
+      "errorCredential": "Authentication error. Invalid username or password.",
+      "serverError": "Could not connect to the server.",
+      "codeExpired": "The authentication code has expired.",
+      "resentMessage": "A new code has been sent to your email"
+    },
+    "validateUploadImage": {
+      "typeFile": "Invalid file type. Only images are allowed."
+    },
+    "expireTime": {
+      "title": "Your session is about to expire",
+      "message": "Your session is about to end due to inactivity. If you wish to continue, click the \"Accept\" button or ignore this message and the session will be closed.",
+      "countdown": "Your session will close in: "
+    },
+    "forgotPassword": {
+      "title": "Administrative System",
+      "subtitle": "You have forgotten or blocked your password"
+    },
+    "changePassword": {
+      "title": "Administrative System",
+      "subtitle": "Change password"
+    }
+  },
+  "message": {
+    "success": "Success",
+    "error": "Error"
+  },
+  "bank": {
+    "created": "Bank created successfully",
+    "updated": "Bank updated successfully",
+    "deleted": "Bank deleted successfully",
+    "notFound": "Bank not found",
+    "createError": "Error creating bank",
+    "updateError": "Error updating bank",
+    "deleteError": "Error deleting bank"
+  },
+  "modalAlert": {
+    "title": {
+      "block": "Block",
+      "unblock": "Unblock",
+      "save": "Save",
+      "update": "Update",
+      "delete": "Delete",
+      "success": "Success",
+      "error": "Error",
+      "warning": "Warning",
+      "cancel": "Cancel"
+    },
+    "description": {
+      "block": "Are you sure you want to block {{name}}?",
+      "unblock": "Are you sure you want to unblock {{name}}?",
+      "save": "Are you sure you want to save the record?",
+      "export": "Are you sure you want to export the records?",
+      "update": "Are you sure you want to update the record?",
+      "delete": "Are you sure you want to delete {{name}}?",
+      "cancel": "Are you sure you want to cancel the record?",
+      "saveSuccess": "The record has been saved successfully.",
+      "updateSuccess": "The record has been updated successfully.",
+      "deleteSuccess": "The record has been deleted successfully.",
+      "changePasswordSuccess": "A temporary password has been sent successfully.",
+      "saveError": "The record could not be saved correctly.",
+      "updateError": "The record could not be updated correctly.",
+      "deleteError": "The record could not be deleted correctly.",
+      "cancelAction": "Are you sure you want to discard the information?",
+      "statusChangeOk": "Transaction completed successfully",
+      "changePassword": "Are you sure you want to change the password?"
+    }
+  }
+}

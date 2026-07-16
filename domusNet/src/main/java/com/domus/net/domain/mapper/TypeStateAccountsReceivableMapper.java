@@ -1,0 +1,19 @@
+package com.domus.net.domain.mapper;
+
+import com.domus.net.domain.dto.TypeStateAccountsReceivableDto;
+import com.domus.net.infrastructure.entity.TypeStateAccountsReceivable;
+import org.mapstruct.Mapper;
+
+import java.util.List;
+
+@Mapper(componentModel = "spring")
+public interface TypeStateAccountsReceivableMapper {
+
+	TypeStateAccountsReceivableDto typeStateAccountsReceivableToTypeStateAccountsReceivableDto(TypeStateAccountsReceivable typeStateAccountsReceivable);
+
+	TypeStateAccountsReceivable typeStateAccountsReceivableDtoToTypeStateAccountsReceivable(TypeStateAccountsReceivableDto typeStateAccountsReceivableDto);
+
+	List<TypeStateAccountsReceivable> typeStateAccountsReceivableDtoToTypeStateAccountsReceivable(List<TypeStateAccountsReceivableDto> typeStateAccountsReceivableDtos);
+
+	List<TypeStateAccountsReceivableDto> typeStateAccountsReceivableToTypeStateAccountsReceivableDto(List<TypeStateAccountsReceivable> typeStateAccountsReceivables);
+}

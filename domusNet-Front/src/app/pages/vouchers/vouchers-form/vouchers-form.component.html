@@ -1,0 +1,334 @@
+<app-page-breadcrumb />
+
+<div
+  class="overflow-hidden rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-white/[0.03]"
+>
+  <!-- Cabecera -->
+  <div
+    class="border-b border-gray-200 px-5 py-5 dark:border-white/10 lg:px-6 lg:py-6"
+  >
+    <div class="max-w-2xl">
+      <h2 class="text-xl font-semibold text-gray-800 dark:text-white/90">
+        {{ isEdit ? 'Editar comprobante' : 'Nuevo comprobante' }}
+      </h2>
+      <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+        {{ isEdit ? 'Modifica los datos del comprobante seleccionado.' : 'Completa la información para crear un nuevo comprobante de pago.' }}
+      </p>
+    </div>
+  </div>
+
+  <div class="p-5 lg:p-6">
+    @if (errorMessage) {
+      <div
+        class="mb-6 rounded-xl border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-800 dark:border-error-500/30 dark:bg-error-500/10 dark:text-error-200"
+        role="alert"
+      >
+        {{ errorMessage }}
+      </div>
+    }
+
+    @if (loading) {
+      <div class="space-y-6" aria-busy="true" aria-label="Cargando formulario">
+        @for (s of [1, 2, 3, 4, 5, 6]; track s) {
+          <div
+            class="h-16 animate-pulse rounded-lg bg-gray-100 dark:bg-white/[0.06]"
+          ></div>
+        }
+      </div>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-6">
+        
+        <!-- Información básica -->
+        <div>
+          <h3 class="mb-4 text-lg font-medium text-gray-800 dark:text-white/90">
+            Información básica
+          </h3>
+          
+          <div class="grid gap-6 md:grid-cols-2">
+            <!-- Concepto -->
+            <div>
+              <label
+                for="concept"
+                class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+              >
+                Concepto *
+              </label>
+              <input
+                type="text"
+                id="concept"
+                formControlName="concept"
+                placeholder="Ej: Pago mensual administración"
+                class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm placeholder-gray-400 shadow-sm transition focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-500 dark:border-white/15 dark:bg-white/5 dark:text-white dark:placeholder-gray-500 dark:focus:border-primary-400 dark:focus:ring-primary-400 dark:disabled:bg-white/5"
+                [disabled]="saving"
+              />
+              @if (getFieldError('concept')) {
+                <p class="mt-1 text-sm text-error-600 dark:text-error-400">
+                  {{ getFieldError('concept') }}
+                </p>
+              }
+            </div>
+
+            <!-- Número de referencia -->
+            <div>
+              <label
+                for="numReference"
+                class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+              >
+                Número de referencia *
+              </label>
+              <input
+                type="text"
+                id="numReference"
+                formControlName="numReference"
+                placeholder="Ej: REF-2024-001"
+                class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm placeholder-gray-400 shadow-sm transition focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-500 dark:border-white/15 dark:bg-white/5 dark:text-white dark:placeholder-gray-500 dark:focus:border-primary-400 dark:focus:ring-primary-400 dark:disabled:bg-white/5"
+                [disabled]="saving"
+              />
+              @if (getFieldError('numReference')) {
+                <p class="mt-1 text-sm text-error-600 dark:text-error-400">
+                  {{ getFieldError('numReference') }}
+                </p>
+              }
+            </div>
+
+            <!-- Monto -->
+            <div>
+              <label
+                for="amount"
+                class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+              >
+                Monto *
+              </label>
+              <input
+                type="number"
+                id="amount"
+                formControlName="amount"
+                step="0.01"
+                min="0"
+                placeholder="0.00"
+                class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm placeholder-gray-400 shadow-sm transition focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-500 dark:border-white/15 dark:bg-white/5 dark:text-white dark:placeholder-gray-500 dark:focus:border-primary-400 dark:focus:ring-primary-400 dark:disabled:bg-white/5"
+                [disabled]="saving"
+              />
+              @if (getFieldError('amount')) {
+                <p class="mt-1 text-sm text-error-600 dark:text-error-400">
+                  {{ getFieldError('amount') }}
+                </p>
+              }
+            </div>
+
+            <!-- Tipo de comprobante -->
+            <div>
+              <label
+                for="typeVoucher"
+                class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+              >
+                Tipo de comprobante *
+              </label>
+              <select
+                id="typeVoucher"
+                formControlName="typeVoucher"
+                class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-500 dark:border-white/15 dark:bg-white/5 dark:text-white dark:focus:border-primary-400 dark:focus:ring-primary-400 dark:disabled:bg-white/5"
+                [disabled]="saving"
+              >
+                <option value="">Selecciona un tipo</option>
+                @for (option of getTypeVoucherOptions(); track option.value) {
+                  <option [value]="option.value">{{ option.label }}</option>
+                }
+              </select>
+              @if (getFieldError('typeVoucher')) {
+                <p class="mt-1 text-sm text-error-600 dark:text-error-400">
+                  {{ getFieldError('typeVoucher') }}
+                </p>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Fechas -->
+        <div>
+          <h3 class="mb-4 text-lg font-medium text-gray-800 dark:text-white/90">
+            Fechas
+          </h3>
+          
+          <div class="grid gap-6 md:grid-cols-3">
+            <!-- Fecha de registro -->
+            <div>
+              <label
+                for="dateRecord"
+                class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+              >
+                Fecha de registro *
+              </label>
+              <input
+                type="date"
+                id="dateRecord"
+                formControlName="dateRecord"
+                class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-500 dark:border-white/15 dark:bg-white/5 dark:text-white dark:focus:border-primary-400 dark:focus:ring-primary-400 dark:disabled:bg-white/5"
+                [disabled]="saving"
+              />
+              @if (getFieldError('dateRecord')) {
+                <p class="mt-1 text-sm text-error-600 dark:text-error-400">
+                  {{ getFieldError('dateRecord') }}
+                </p>
+              }
+            </div>
+
+            <!-- Período inicio -->
+            <div>
+              <label
+                for="periodInit"
+                class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+              >
+                Período inicio *
+              </label>
+              <input
+                type="date"
+                id="periodInit"
+                formControlName="periodInit"
+                class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-500 dark:border-white/15 dark:bg-white/5 dark:text-white dark:focus:border-primary-400 dark:focus:ring-primary-400 dark:disabled:bg-white/5"
+                [disabled]="saving"
+              />
+              @if (getFieldError('periodInit')) {
+                <p class="mt-1 text-sm text-error-600 dark:text-error-400">
+                  {{ getFieldError('periodInit') }}
+                </p>
+              }
+            </div>
+
+            <!-- Período fin -->
+            <div>
+              <label
+                for="periodEnd"
+                class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+              >
+                Período fin *
+              </label>
+              <input
+                type="date"
+                id="periodEnd"
+                formControlName="periodEnd"
+                class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-500 dark:border-white/15 dark:bg-white/5 dark:text-white dark:focus:border-primary-400 dark:focus:ring-primary-400 dark:disabled:bg-white/5"
+                [disabled]="saving"
+              />
+              @if (getFieldError('periodEnd')) {
+                <p class="mt-1 text-sm text-error-600 dark:text-error-400">
+                  {{ getFieldError('periodEnd') }}
+                </p>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Vivienda -->
+        <div>
+          <h3 class="mb-4 text-lg font-medium text-gray-800 dark:text-white/90">
+            Vivienda asociada
+          </h3>
+          
+          <div>
+            <label
+              for="homeId"
+              class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+            >
+              Vivienda *
+            </label>
+            <select
+              id="homeId"
+              formControlName="homeId"
+              class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm shadow-sm transition focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-500 dark:border-white/15 dark:bg-white/5 dark:text-white dark:focus:border-primary-400 dark:focus:ring-primary-400 dark:disabled:bg-white/5"
+              [disabled]="saving"
+            >
+              <option value="">Selecciona una vivienda</option>
+              @for (home of homes; track home.id) {
+                <option [value]="home.id">
+                  {{ home.number }} - {{ home.residence?.name }} ({{ home.typeHome?.name }})
+                </option>
+              }
+            </select>
+            @if (getFieldError('homeId')) {
+              <p class="mt-1 text-sm text-error-600 dark:text-error-400">
+                {{ getFieldError('homeId') }}
+              </p>
+            }
+            @if (homes.length === 0) {
+              <div class="mt-2 rounded-lg bg-yellow-50 p-3 text-sm text-yellow-800 dark:bg-yellow-500/10 dark:text-yellow-300">
+                No hay viviendas disponibles.
+                <a routerLink="/homes/new" class="font-medium underline hover:no-underline">
+                  ¿Crear nueva vivienda?
+                </a>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Archivo adjunto -->
+        <div>
+          <h3 class="mb-4 text-lg font-medium text-gray-800 dark:text-white/90">
+            Comprobante de pago
+          </h3>
+          
+          <div>
+            <label
+              for="file"
+              class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+            >
+              Archivo adjunto (opcional)
+            </label>
+            <input
+              type="file"
+              id="file"
+              accept="image/*,.pdf"
+              (change)="onFileSelected($event)"
+              class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:rounded-lg file:border-0 file:bg-primary-50 file:px-4 file:py-2 file:text-sm file:font-medium file:text-primary-700 hover:file:bg-primary-100 dark:text-gray-400 dark:file:bg-primary-500/10 dark:file:text-primary-300 dark:hover:file:bg-primary-500/20"
+              [disabled]="saving"
+            />
+            <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+              Formatos permitidos: JPG, PNG, GIF, PDF. Tamaño máximo: 5MB.
+            </p>
+            
+            @if (selectedFile) {
+              <div class="mt-2 rounded-lg bg-green-50 p-3 text-sm text-green-800 dark:bg-green-500/10 dark:text-green-300">
+                <div class="flex items-center gap-2">
+                  <svg class="size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  Archivo seleccionado: {{ selectedFile.name }}
+                </div>
+              </div>
+            }
+            
+            @if (isEdit && currentVoucher?.photo && !selectedFile) {
+              <div class="mt-2 rounded-lg bg-blue-50 p-3 text-sm text-blue-800 dark:bg-blue-500/10 dark:text-blue-300">
+                <div class="flex items-center gap-2">
+                  <svg class="size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c0 .621-.504 1.125-1.125 1.125H10.5m0 0V11.25c0 .621.504 1.125 1.125 1.125H12m-1.5-1.125v-1.5m0 1.5v-1.5m-1.125 1.5H12m0 0v1.5" />
+                  </svg>
+                  Archivo actual: {{ currentVoucher?.photo }}
+                  <span class="text-xs">(selecciona un nuevo archivo para reemplazarlo)</span>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="flex flex-col gap-3 border-t border-gray-200 pt-6 dark:border-white/10 sm:flex-row sm:justify-end">
+          <app-button
+            type="button"
+            variant="outline"
+            (btnClick)="onCancel()"
+            [disabled]="saving"
+          >
+            Cancelar
+          </app-button>
+          <app-button
+            type="submit"
+            [disabled]="form.invalid || saving"
+          >
+            {{ isEdit ? 'Actualizar comprobante' : 'Crear comprobante' }}
+          </app-button>
+        </div>
+      </form>
+    }
+  </div>
+</div>

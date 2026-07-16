@@ -1,0 +1,66 @@
+https://demo.tailadmin.com/
+
+flatpak run io.github.ciromattia.kcc
+
+
+--alter table alarm_trend_config
+--add column calculation_type INTEGER default 2
+
+--
+--alter table alarm_trend_config_panel
+--add column calculation_type INTEGER default 2
+
+
+
+
+--CREATE OR REPLACE FUNCTION public.fn_insert_alarm_trend_config_panel_from_alarm_trend_config()
+-- RETURNS trigger
+-- LANGUAGE plpgsql
+--AS $function$
+--BEGIN
+--
+--	PERFORM setval('alarm_trend_config_panel_seq', COALESCE((SELECT MAX(id) FROM alarm_trend_config_panel), 1), true);
+--
+--    IF TG_OP = 'INSERT' THEN
+--        INSERT INTO alarm_trend_config_panel (period_day, percentage_increase, event_type_id, calculation_type, alarm_trend_config_id)
+--        VALUES (NEW.period_day, NEW.percentage_increase, NEW.event_type_id,NEW.calculation_type, NEW.id)
+--        ON CONFLICT (alarm_trend_config_id) DO NOTHING; -- Evita duplicados
+--    ELSIF TG_OP = 'UPDATE' THEN
+--
+--        UPDATE alarm_trend_config_panel
+--        SET period_day = NEW.period_day,
+--            percentage_increase = NEW.percentage_increase,
+--			event_type_id = NEW.event_type_id,
+--			calculation_type = NEW.calculation_type
+--        WHERE alarm_trend_config_id = NEW.id;
+--    END IF;
+--    RETURN NEW;
+--END;
+--$function$
+--;
+
+
+--
+--CREATE SEQUENCE public.alarm_event_activity_frequency_rules_seq
+--	INCREMENT BY 1
+--	MINVALUE 1
+--	MAXVALUE 9223372036854775807
+--	START 1
+--	CACHE 1
+--	NO CYCLE;
+--
+--
+--CREATE TABLE public.alarm_event_activity_frequency_rules (
+--	id  integer DEFAULT nextval('alarm_event_activity_frequency_rules_seq') NOT NULL,
+--	name varchar(50) not NULL,
+--	color varchar(50) not null,
+--	min integer not null,
+--	max integer,
+--	frequency varchar(50) not null,
+--	CONSTRAINT alarm_event_activity_frecuency_rules_pkey PRIMARY KEY (id)
+--);
+--
+--
+--insert into  public.alarm_event_activity_frequency_rules(name,color, min, max, frequency) values ('Verde', '#10B981', 0, 10, 'Baja' );
+--insert into  public.alarm_event_activity_frequency_rules(name,color, min, max, frequency) values ('Amarillo', '#FBBF24', 11, 30, 'Media' );
+--insert into  public.alarm_event_activity_frequency_rules(name,color, min, max, frequency) values ('Rojo', '#EF4444', 31, null, 'Alta' );

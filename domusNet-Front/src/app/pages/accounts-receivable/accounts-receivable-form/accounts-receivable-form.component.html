@@ -1,0 +1,202 @@
+<div class="container mx-auto px-4 py-6">
+  <!-- Breadcrumb -->
+  <app-page-breadcrumb 
+    [pageTitle]="pageTitle"
+    [intermediateCrumbs]="[
+      { label: 'Inicio', link: '/' },
+      { label: 'Cuentas por cobrar', link: '/accounts-receivable' }
+    ]">
+  </app-page-breadcrumb>
+
+  <!-- Header -->
+  <div class="mb-6">
+    <h1 class="text-2xl font-bold text-gray-900">{{ pageTitle }}</h1>
+    <p class="text-gray-600">{{ isEditMode ? 'Modifique los datos de la cuenta por cobrar' : 'Complete la información para crear una nueva cuenta por cobrar' }}</p>
+  </div>
+
+  <!-- Error message -->
+  <div *ngIf="errorMessage" class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded mb-6">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="flex justify-center items-center py-8">
+    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+    <span class="ml-2 text-gray-600">Cargando datos...</span>
+  </div>
+
+  <!-- Form -->
+  <div *ngIf="!loading" class="bg-white shadow-sm rounded-lg">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="p-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Vivienda -->
+        <div>
+          <label for="homeId" class="block text-sm font-medium text-gray-700 mb-1">
+            Vivienda <span class="text-red-500">*</span>
+          </label>
+          <select 
+            id="homeId"
+            formControlName="homeId"
+            [class.border-red-500]="isFieldInvalid('homeId')"
+            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="">Seleccione una vivienda</option>
+            <option *ngFor="let home of homes" [value]="home.id">
+              {{ home.number }} - {{ home.residence?.name }}
+            </option>
+          </select>
+          <p *ngIf="isFieldInvalid('homeId')" class="mt-1 text-sm text-red-600">
+            {{ getFieldError('homeId') }}
+          </p>
+        </div>
+
+        <!-- Parámetro/Concepto base -->
+        <div>
+          <label for="parameterId" class="block text-sm font-medium text-gray-700 mb-1">
+            Concepto base <span class="text-red-500">*</span>
+          </label>
+          <select 
+            id="parameterId"
+            formControlName="parameterId"
+            (change)="onParameterChange()"
+            [class.border-red-500]="isFieldInvalid('parameterId')"
+            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="">Seleccione un concepto</option>
+            <option *ngFor="let parameter of parameters" [value]="parameter.id">
+              {{ parameter.concept }} - {{ formatCurrency(parameter.amount) }}
+            </option>
+          </select>
+          <p *ngIf="isFieldInvalid('parameterId')" class="mt-1 text-sm text-red-600">
+            {{ getFieldError('parameterId') }}
+          </p>
+        </div>
+
+        <!-- Concepto personalizado -->
+        <div class="md:col-span-2">
+          <label for="concept" class="block text-sm font-medium text-gray-700 mb-1">
+            Concepto <span class="text-red-500">*</span>
+          </label>
+          <input 
+            type="text" 
+            id="concept"
+            formControlName="concept"
+            [class.border-red-500]="isFieldInvalid('concept')"
+            placeholder="Descripción del concepto a cobrar"
+            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <p *ngIf="isFieldInvalid('concept')" class="mt-1 text-sm text-red-600">
+            {{ getFieldError('concept') }}
+          </p>
+        </div>
+
+        <!-- Monto total -->
+        <div>
+          <label for="totalAmount" class="block text-sm font-medium text-gray-700 mb-1">
+            Monto total <span class="text-red-500">*</span>
+          </label>
+          <input 
+            type="number" 
+            id="totalAmount"
+            formControlName="totalAmount"
+            min="0"
+            step="0.01"
+            [class.border-red-500]="isFieldInvalid('totalAmount')"
+            placeholder="0.00"
+            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <p *ngIf="isFieldInvalid('totalAmount')" class="mt-1 text-sm text-red-600">
+            {{ getFieldError('totalAmount') }}
+          </p>
+        </div>
+
+        <!-- Monto pagado -->
+        <div>
+          <label for="paidAmount" class="block text-sm font-medium text-gray-700 mb-1">
+            Monto pagado
+          </label>
+          <input 
+            type="number" 
+            id="paidAmount"
+            formControlName="paidAmount"
+            min="0"
+            step="0.01"
+            [class.border-red-500]="isFieldInvalid('paidAmount')"
+            placeholder="0.00"
+            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <p *ngIf="isFieldInvalid('paidAmount')" class="mt-1 text-sm text-red-600">
+            {{ getFieldError('paidAmount') }}
+          </p>
+        </div>
+
+        <!-- Fecha de vencimiento -->
+        <div>
+          <label for="dueDate" class="block text-sm font-medium text-gray-700 mb-1">
+            Fecha de vencimiento <span class="text-red-500">*</span>
+          </label>
+          <input 
+            type="date" 
+            id="dueDate"
+            formControlName="dueDate"
+            [class.border-red-500]="isFieldInvalid('dueDate')"
+            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <p *ngIf="isFieldInvalid('dueDate')" class="mt-1 text-sm text-red-600">
+            {{ getFieldError('dueDate') }}
+          </p>
+        </div>
+
+        <!-- Saldo calculado (solo lectura) -->
+        <div *ngIf="form.get('totalAmount')?.value > 0 || form.get('paidAmount')?.value > 0">
+          <label class="block text-sm font-medium text-gray-700 mb-1">
+            Saldo pendiente
+          </label>
+          <div class="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-md text-gray-900">
+            <span [class]="calculateBalance() > 0 ? 'text-red-600 font-medium' : 'text-green-600 font-medium'">
+              {{ formatCurrency(calculateBalance()) }}
+            </span>
+          </div>
+          <p class="mt-1 text-xs text-gray-500">
+            Este valor se calcula automáticamente (Total - Pagado)
+          </p>
+        </div>
+      </div>
+
+      <!-- Información adicional -->
+      <div *ngIf="form.get('totalAmount')?.value > 0" class="mt-6 p-4 bg-blue-50 rounded-lg">
+        <h4 class="text-sm font-medium text-blue-900 mb-2">Resumen de la cuenta</h4>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div>
+            <span class="text-blue-700">Monto total:</span>
+            <span class="font-medium text-blue-900 ml-2">{{ formatCurrency(form.get('totalAmount')?.value || 0) }}</span>
+          </div>
+          <div>
+            <span class="text-blue-700">Monto pagado:</span>
+            <span class="font-medium text-blue-900 ml-2">{{ formatCurrency(form.get('paidAmount')?.value || 0) }}</span>
+          </div>
+          <div>
+            <span class="text-blue-700">Saldo pendiente:</span>
+            <span class="font-medium ml-2" [class]="calculateBalance() > 0 ? 'text-red-600' : 'text-green-600'">
+              {{ formatCurrency(calculateBalance()) }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+        <app-button
+          type="button"
+          variant="outline"
+          (click)="onCancel()"
+          [disabled]="saving">
+          Cancelar
+        </app-button>
+        <app-button
+          type="submit"
+          variant="primary"
+          [disabled]="form.invalid || saving"
+          class="flex items-center gap-2">
+          <div *ngIf="saving" class="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+          {{ saving ? 'Guardando...' : submitButtonText }}
+        </app-button>
+      </div>
+    </form>
+  </div>
+</div>
